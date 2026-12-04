@@ -6,13 +6,14 @@ import { getResortEnquiryUrl } from '../../services/whatsapp.service';
 import { ResortCard } from '../components/ResortCard';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { ContactCTA } from '../components/ContactCTA';
+import { RevealAnimation } from '../components/RevealAnimation';
 
 export function ResortDetailsPage() {
   const { slug } = useParams<{ slug: string }>();
   const resort = slug ? getResortBySlug(slug) : undefined;
 
   useDocumentTitle(
-    resort ? `${resort.name} – ${resort.category} in Coorg` : 'Stay Not Found',
+    resort ? `${resort.displayTitle}` : 'Stay Not Found',
     resort?.shortDescription
   );
 
@@ -21,20 +22,20 @@ export function ResortDetailsPage() {
       <section className="pt-36 pb-28 px-5 text-center bg-[#F7F6F2]">
         <h1 className="font-display text-4xl font-semibold text-[#161B17]">Stay Not Found</h1>
         <p className="mt-3 text-base text-[#4E5850]">
-          This stay listing could not be located. Browse our Coorg stay collection instead.
+          This stay listing could not be located. Browse our Madikeri stays instead.
         </p>
         <Link
           to="/resorts"
           className="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-[#161B17] text-white text-xs font-semibold uppercase tracking-wider"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Resorts & Stays
+          Back to Resorts &amp; Stays
         </Link>
       </section>
     );
   }
 
-  const related = getRelatedResorts(resort.slug, 3);
+  const related = getRelatedResorts(resort.slug, 2);
 
   return (
     <>
@@ -56,14 +57,14 @@ export function ResortDetailsPage() {
             className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[#D4DBD6] hover:text-white mb-6"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            All Resorts & Stays
+            All Resorts &amp; Stays
           </Link>
 
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#E88554] mb-2">
             {resort.category} · {resort.location}
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] max-w-3xl">
-            {resort.name}
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] max-w-4xl display-balance">
+            {resort.displayTitle}
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#D4DBD6] max-w-2xl leading-relaxed">
             {resort.shortDescription}
@@ -74,70 +75,101 @@ export function ResortDetailsPage() {
       <section className="py-16 sm:py-24 bg-[#F7F6F2]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-8 space-y-12">
-            <div>
-              <h2 className="font-display text-3xl font-semibold text-[#161B17]">
-                About This Stay
-              </h2>
-              <p className="mt-4 text-base text-[#4E5850] leading-relaxed">
-                {resort.description}
-              </p>
-              {resort.isSampleListing && (
-                <p className="mt-4 text-xs text-[#525B53]">
-                  Note: Representative sample listing for enquiry demonstration. Contact us on
-                  WhatsApp for verified availability and partner stay options matching your dates.
+            <RevealAnimation>
+              <div>
+                <h2 className="font-display text-3xl font-semibold text-[#161B17]">
+                  {resort.category === 'Glass House' ? 'Room Overview' : 'About This Stay'}
+                </h2>
+                <p className="mt-4 text-base text-[#4E5850] leading-relaxed">
+                  {resort.description}
                 </p>
-              )}
-            </div>
 
-            <div className="pt-8 border-t border-[#161B17]/10">
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#161B17]">
-                Property Highlights
-              </h2>
-              <ul className="mt-4 space-y-3 text-sm sm:text-base text-[#4E5850]">
-                {resort.propertyHighlights.map((highlight) => (
-                  <li key={highlight} className="leading-relaxed">
-                    · {highlight}
-                  </li>
-                ))}
-              </ul>
-            </div>
+                {resort.overviewSpecs && resort.overviewSpecs.length > 0 && (
+                  <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {resort.overviewSpecs.map((spec) => (
+                      <div
+                        key={spec.label}
+                        className="p-4 bg-white border border-[#161B17]/10 rounded-sm"
+                      >
+                        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#1F4D36] mb-1">
+                          {spec.label}
+                        </p>
+                        <p className="text-sm font-medium text-[#161B17] leading-snug">
+                          {spec.value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </RevealAnimation>
 
-            <div className="pt-8 border-t border-[#161B17]/10">
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#161B17]">
-                Amenities
-              </h2>
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#161B17]">
-                {resort.amenities.map((amenity) => (
-                  <div
-                    key={amenity}
-                    className="p-3.5 bg-white border border-[#161B17]/10 rounded-sm"
-                  >
-                    {amenity}
+            <RevealAnimation delay={0.05}>
+              <div className="pt-8 border-t border-[#161B17]/10 space-y-8">
+                <div>
+                  <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#161B17]">
+                    Amenities &amp; Facilities
+                  </h2>
+                </div>
+
+                {resort.amenityGroups.map((group) => (
+                  <div key={group.title}>
+                    <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-[#1F4D36]">
+                      {group.title}
+                    </h3>
+                    {group.subtitle && (
+                      <p className="mt-1.5 text-sm text-[#4E5850]">{group.subtitle}</p>
+                    )}
+
+                    <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#161B17]">
+                      {group.items.map((item, idx) => (
+                        <div
+                          key={`${group.title}-${idx}`}
+                          className="p-4 bg-white border border-[#161B17]/10 rounded-sm"
+                        >
+                          {item.label && (
+                            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#D95D24] mb-1">
+                              {item.label}
+                            </p>
+                          )}
+                          <p className="text-sm text-[#4E5850] leading-relaxed">
+                            {item.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </RevealAnimation>
 
-            {resort.gallery.length > 0 && (
-              <div className="pt-8 border-t border-[#161B17]/10">
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#161B17] mb-5">
-                  Stay Gallery
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {resort.gallery.map((img, idx) => (
-                    <div
-                      key={`${img}-${idx}`}
-                      className="aspect-[4/3] overflow-hidden rounded-sm bg-[#121C16]"
-                    >
-                      <ImageWithFallback
-                        src={img}
-                        alt={`${resort.name} view ${idx + 1}`}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  ))}
+            {resort.galleryItems.length > 0 && (
+              <RevealAnimation delay={0.08}>
+                <div className="pt-8 border-t border-[#161B17]/10">
+                  <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#161B17] mb-5">
+                    Stay Gallery ({resort.galleryItems.length} Photos)
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {resort.galleryItems.map((item, idx) => (
+                      <figure
+                        key={`${item.src}-${idx}`}
+                        className="group overflow-hidden rounded-sm bg-white border border-[#161B17]/10"
+                      >
+                        <div className="aspect-[4/3] overflow-hidden bg-[#121C16]">
+                          <ImageWithFallback
+                            src={item.src}
+                            alt={`${resort.name} — ${item.caption}`}
+                            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                          />
+                        </div>
+                        <figcaption className="px-4 py-3 text-xs text-[#4E5850] leading-relaxed">
+                          {item.caption}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </RevealAnimation>
             )}
           </div>
 
@@ -154,6 +186,13 @@ export function ResortDetailsPage() {
                     <p className="font-medium text-[#161B17]">Location</p>
                     <p className="mt-0.5">{resort.location}</p>
                   </div>
+                </div>
+
+                <div>
+                  <p className="font-medium text-[#161B17] mb-1">Designed For</p>
+                  <p className="text-xs text-[#525B53] leading-relaxed">
+                    {resort.idealFor}
+                  </p>
                 </div>
 
                 <div>
@@ -190,18 +229,20 @@ export function ResortDetailsPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-[#EEECe5]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <h2 className="font-display text-3xl font-semibold text-[#161B17] mb-8">
-            More Nature Stays in Coorg
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {related.map((item) => (
-              <ResortCard key={item.id} resort={item} />
-            ))}
+      {related.length > 0 && (
+        <section className="py-16 sm:py-20 bg-[#EEECe5]">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+            <h2 className="font-display text-3xl font-semibold text-[#161B17] mb-8">
+              Explore Our Other Madikeri Stay
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+              {related.map((item) => (
+                <ResortCard key={item.id} resort={item} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <ContactCTA />
     </>

@@ -1,4 +1,5 @@
-import { RotateCcw } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Car, MessageCircle, RotateCcw } from 'lucide-react';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useFilters } from '../../hooks/useFilters';
 import {
@@ -7,10 +8,11 @@ import {
 } from '../../controllers/destination.controller';
 import { DestinationCategory } from '../../models/destination.model';
 import { COORG_MEDIA } from '../../data/media';
+import { getGeneralEnquiryUrl } from '../../services/whatsapp.service';
+import { BUSINESS_CONFIG } from '../../config/business';
 import { SearchBar } from '../components/SearchBar';
 import { CategoryFilter } from '../components/CategoryFilter';
 import { DestinationCard } from '../components/DestinationCard';
-import { ContactCTA } from '../components/ContactCTA';
 import { RevealAnimation } from '../components/RevealAnimation';
 
 export function PlacesPage() {
@@ -29,6 +31,13 @@ export function PlacesPage() {
   } = useFilters<DestinationCategory>('All');
 
   const filtered = filterDestinations(searchQuery, selectedCategory);
+
+  const scrollToTaxiServices = () => {
+    const target = document.getElementById('coorg-taxi-services');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <>
@@ -120,7 +129,118 @@ export function PlacesPage() {
         </div>
       </section>
 
-      <ContactCTA />
+      {/* Highlighted Coorg Taxi Services Section */}
+      <section
+        id="coorg-taxi-services"
+        className="scroll-mt-24 py-16 sm:py-24 bg-[#0C140F] text-[#F2F1EC] border-t border-[#F2F1EC]/10"
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <RevealAnimation>
+            <div className="relative bg-[#131E17] border border-[#E88554]/45 rounded-sm p-8 sm:p-12 lg:p-14 overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-28 -right-28 h-80 w-80 rounded-full bg-[#D95D24]/18 blur-3xl"
+              />
+
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.2em] uppercase text-[#E88554]">
+                    <Car className="w-4 h-4" aria-hidden="true" />
+                    <span>Coorg Sightseeing Taxi Services</span>
+                  </div>
+
+                  <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#F2F1EC] leading-[1.1] display-balance">
+                    Explore More of Coorg with Our Taxi Services!
+                  </h2>
+
+                  <p className="text-base text-[#D4DBD6] leading-relaxed">
+                    The destinations featured above are just a glimpse of what Coorg has to
+                    offer. From hidden waterfalls and breathtaking viewpoints to beautiful
+                    coffee plantations, scenic hilltops, and offbeat destinations, there is
+                    so much more to discover in the Scotland of India!
+                  </p>
+
+                  <p className="text-base text-[#D4DBD6] leading-relaxed">
+                    <strong className="text-[#F2F1EC] font-semibold">
+                      Want to explore Coorg at your own pace?
+                    </strong>{' '}
+                    We provide convenient taxi services to help you visit your favourite
+                    tourist destinations comfortably.
+                  </p>
+
+                  <p className="text-base text-[#D4DBD6] leading-relaxed">
+                    Whether you are travelling solo, with family, or in a group, we can
+                    arrange suitable vehicles based on your requirements and seating
+                    capacity.
+                  </p>
+
+                  <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    {[
+                      '01. Solo Travellers',
+                      '02. Family Trips',
+                      '03. Group Tours',
+                      '04. Custom Seating',
+                    ].map((item) => (
+                      <div
+                        key={item}
+                        className="py-2.5 px-3 bg-[#0C140F]/75 border border-[#F2F1EC]/12 rounded-sm font-medium text-[#F2F1EC]"
+                      >
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 bg-[#0C140F] border border-[#E88554]/45 rounded-sm p-6 sm:p-8 space-y-5">
+                  <p className="text-sm sm:text-base text-[#D4DBD6] leading-relaxed">
+                    Sit back, enjoy the scenic routes, and let us make your Coorg journey
+                    memorable!
+                  </p>
+
+                  <div className="pt-4 border-t border-[#F2F1EC]/12">
+                    <p className="font-display text-xl sm:text-2xl font-semibold text-[#E88554] leading-snug display-balance">
+                      Contact Us Today to Arrange Your Coorg Sightseeing Taxi!
+                    </p>
+                  </div>
+
+                  <div className="pt-2 flex flex-col sm:flex-row lg:flex-col gap-3">
+                    <Link
+                      to="/contact"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-[#D95D24] hover:bg-[#C04D19] text-white text-xs font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+                    >
+                      Contact Us Today
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+
+                    <a
+                      href={getGeneralEnquiryUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm border border-[#F2F1EC]/25 hover:border-[#E88554] text-[#F2F1EC] text-xs font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+                    >
+                      <MessageCircle className="w-4 h-4 text-[#E88554]" aria-hidden="true" />
+                      WhatsApp: {BUSINESS_CONFIG.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </RevealAnimation>
+        </div>
+      </section>
+
+      {/* Floating Taxi Service Available button positioned directly above WhatsApp Us */}
+      <button
+        type="button"
+        onClick={scrollToTaxiServices}
+        aria-label="Scroll to Coorg Sightseeing Taxi Services"
+        className="fixed bottom-[4.75rem] right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#D95D24] hover:bg-[#161B17] text-white shadow-lg border border-white/15 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E88554]"
+      >
+        <Car className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <span className="text-xs font-semibold tracking-wide whitespace-nowrap">
+          Taxi Service Available
+        </span>
+      </button>
     </>
   );
 }

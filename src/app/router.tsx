@@ -11,7 +11,6 @@ import { HiddenPlacesPage } from '../views/pages/HiddenPlacesPage';
 import { ExperiencesPage } from '../views/pages/ExperiencesPage';
 import { AboutPage } from '../views/pages/AboutPage';
 import { ContactPage } from '../views/pages/ContactPage';
-import { PromoReelPage } from '../views/pages/PromoReelPage';
 import { NotFoundPage } from '../views/pages/NotFoundPage';
 
 export function AppRouter() {
@@ -27,7 +26,6 @@ export function AppRouter() {
         <Route path="/jeep-safari/:slug" element={<SafariDetailsPage />} />
         <Route path="/hidden-places" element={<HiddenPlacesPage />} />
         <Route path="/experiences" element={<ExperiencesPage />} />
-        <Route path="/promo-reel" element={<PromoReelPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />

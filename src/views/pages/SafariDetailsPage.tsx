@@ -201,6 +201,22 @@ export function SafariDetailsPage() {
                     </div>
                   </div>
                 )}
+
+                <div className="pt-3 border-t border-[#F2F1EC]/10">
+                  <p className="font-medium text-[#F2F1EC] mb-2">Safari Vehicle</p>
+                  <div className="overflow-hidden rounded-sm border border-[#F2F1EC]/12 bg-[#0C140F]">
+                    <div className="aspect-[16/10] overflow-hidden">
+                      <ImageWithFallback
+                        src={safari.vehicleImage}
+                        alt={safari.vehicleName}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <p className="px-3 py-2 text-xs text-[#D4DBD6] font-medium">
+                      {safari.vehicleName}
+                    </p>
+                  </div>
+                </div>
               </div>
 
               <div className="pt-2 space-y-3">

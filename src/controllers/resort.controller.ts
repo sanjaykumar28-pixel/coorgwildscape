@@ -2,13 +2,7 @@ import { RESORTS } from '../data/resorts';
 import { Resort, ResortCategory } from '../models/resort.model';
 import { matchesSearch } from '../utils/helpers';
 
-export const RESORT_CATEGORIES: ResortCategory[] = [
-  'Luxury resorts',
-  'Homestays',
-  'Plantation stays',
-  'Cottages',
-  'Nature retreats',
-];
+export const RESORT_CATEGORIES: ResortCategory[] = ['Home Stay', 'Glass House'];
 
 export function getAllResorts(): Resort[] {
   return RESORTS;
@@ -29,7 +23,15 @@ export function filterResorts(
   return RESORTS.filter((item) => {
     const categoryMatch = category === 'All' || item.category === category;
     const searchMatch = matchesSearch(
-      [item.name, item.location, item.category, item.shortDescription, ...item.amenities],
+      [
+        item.name,
+        item.displayTitle,
+        item.location,
+        item.category,
+        item.shortDescription,
+        item.description,
+        ...item.amenities,
+      ],
       searchQuery
     );
     return categoryMatch && searchMatch;

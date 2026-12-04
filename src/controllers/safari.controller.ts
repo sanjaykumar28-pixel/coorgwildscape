@@ -4,9 +4,9 @@ import { matchesSearch } from '../utils/helpers';
 
 export const SAFARI_CATEGORIES: SafariCategory[] = [
   'Mountain Ridge',
+  'Waterfalls & Lakes',
   'Off-Road Trail',
-  'Sunrise Expedition',
-  'Private Estate Trail',
+  'Glass Bridge & Viewpoints',
 ];
 
 export function getAllSafaris(): Safari[] {
@@ -28,7 +28,14 @@ export function filterSafaris(
   return SAFARIS.filter((item) => {
     const categoryMatch = category === 'All' || item.category === category;
     const searchMatch = matchesSearch(
-      [item.name, item.location, item.category, item.difficulty, item.shortDescription],
+      [
+        item.name,
+        item.location,
+        item.category,
+        item.difficulty,
+        item.shortDescription,
+        item.vehicleName,
+      ],
       searchQuery
     );
     return categoryMatch && searchMatch;

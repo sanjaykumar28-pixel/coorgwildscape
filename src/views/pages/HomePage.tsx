@@ -6,7 +6,6 @@ import { getFeaturedResorts } from '../../controllers/resort.controller';
 import { getFeaturedSafaris } from '../../controllers/safari.controller';
 import { getAllHiddenPlaces } from '../../controllers/hiddenPlace.controller';
 import { getAllExperiences } from '../../controllers/experience.controller';
-import { GALLERY_ITEMS } from '../../data/gallery';
 import { COORG_MEDIA } from '../../data/media';
 import { HeroSection } from '../components/HeroSection';
 import { SectionHeading } from '../components/SectionHeading';
@@ -16,8 +15,7 @@ import { SafariCard } from '../components/SafariCard';
 import { ResortCard } from '../components/ResortCard';
 import { HiddenPlaceCard } from '../components/HiddenPlaceCard';
 import { ExperienceCard } from '../components/ExperienceCard';
-import { FeaturedRoute } from '../components/FeaturedRoute';
-import { ImageGallery } from '../components/ImageGallery';
+import { OnTheTrailShowcase } from '../components/OnTheTrailShowcase';
 import { ContactCTA } from '../components/ContactCTA';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 
@@ -154,7 +152,31 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Section 4: Jeep Safari & Off-Road Adventures */}
+      {/* Section 4: On The Trail (1st & 2nd Jeep Safari Trails) */}
+      <section className="py-20 sm:py-28 bg-[#F7F6F2]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <SectionHeading
+            eyebrow="On The Trail"
+            title="Two Signature 4x4 Jeep Safari Trails"
+            description="Follow our 1st Trail to Mandalpatti & Kote Abbi Falls, or ride our highlighted 2nd Trail across Chappanda Kere, Vanachalu Falls, Nishani Viewpoint, and Glass Bridge Viewpoint."
+            action={
+              <Link
+                to="/jeep-safari"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-[#161B17] hover:bg-[#D95D24] text-xs font-semibold uppercase tracking-[0.12em] text-[#F7F6F2] transition-colors whitespace-nowrap"
+              >
+                Explore Jeep Safaris
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            }
+          />
+
+          <div className="mt-12">
+            <OnTheTrailShowcase />
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Jeep Safari & Off-Road Adventures */}
       <section className="py-20 sm:py-28 bg-[#0C140F] text-[#F2F1EC]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <SectionHeading
@@ -223,9 +245,9 @@ export function HomePage() {
             }
           />
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
             {featuredResorts.map((resort, index) => (
-              <RevealAnimation key={resort.id} delay={index * 0.05} className="h-full">
+              <RevealAnimation key={resort.id} delay={index * 0.08} className="h-full">
                 <ResortCard resort={resort} />
               </RevealAnimation>
             ))}
@@ -290,34 +312,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Section 8: Featured Route */}
-      <FeaturedRoute />
-
-      {/* Section 9: Gallery */}
-      <section className="py-20 sm:py-28 bg-[#F7F6F2]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <SectionHeading
-            eyebrow="Visual Field Notes"
-            title="Moments Across Mist, Rock & Canopy"
-            description="Select any photograph to open full-screen field notes from Kodagu’s trails and estates."
-            action={
-              <Link
-                to="/promo-reel"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-[#161B17] hover:bg-[#D95D24] text-xs font-semibold uppercase tracking-[0.12em] text-[#F7F6F2] transition-colors whitespace-nowrap"
-              >
-                Create Promo Video
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-            }
-          />
-
-          <div className="mt-12">
-            <ImageGallery items={GALLERY_ITEMS} />
-          </div>
-        </div>
-      </section>
-
-      {/* Section 10: Immersive CTA */}
+      {/* Section 9: Immersive CTA */}
       <ContactCTA />
     </>
   );

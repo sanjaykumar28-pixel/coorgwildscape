@@ -57,11 +57,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/promo-reel" className="hover:text-white transition-colors">
-                  Promo Video Reel
-                </Link>
-              </li>
-              <li>
                 <Link to="/about" className="hover:text-white transition-colors">
                   About Us
                 </Link>
@@ -95,10 +90,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/jeep-safari/kabbe-hills-expedition"
+                  to="/jeep-safari/nishani-hills-adventure"
                   className="hover:text-white transition-colors"
                 >
-                  Kabbe Hills Expedition
+                  Nishani Hills Adventure
                 </Link>
               </li>
               <li>

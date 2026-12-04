@@ -7,9 +7,14 @@ import { ImageWithFallback } from './ImageWithFallback';
 interface SafariCardProps {
   safari: Safari;
   featuredWide?: boolean;
+  showWhatsApp?: boolean;
 }
 
-export function SafariCard({ safari, featuredWide = false }: SafariCardProps) {
+export function SafariCard({
+  safari,
+  featuredWide = false,
+  showWhatsApp = true,
+}: SafariCardProps) {
   return (
     <article
       className={`group flex h-full w-full flex-col bg-[#131E17] border border-[#F2F1EC]/12 rounded-sm overflow-hidden transition-colors hover:border-[#D95D24]/60 ${
@@ -63,8 +68,12 @@ export function SafariCard({ safari, featuredWide = false }: SafariCardProps) {
             {safari.shortDescription}
           </p>
 
+          <p className="mt-3 text-xs text-[#8E9B91] leading-relaxed truncate">
+            Vehicle: {safari.vehicleName}
+          </p>
+
           {featuredWide && (
-            <p className="mt-4 text-xs text-[#8E9B91] leading-relaxed">
+            <p className="mt-2 text-xs text-[#8E9B91] leading-relaxed">
               Terrain: {safari.terrain}
             </p>
           )}
@@ -79,15 +88,21 @@ export function SafariCard({ safari, featuredWide = false }: SafariCardProps) {
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
 
-          <a
-            href={getSafariEnquiryUrl(safari.name)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-[#D95D24] hover:bg-[#C04D19] text-white text-xs font-medium transition-colors whitespace-nowrap"
-          >
-            <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-            Enquire on WhatsApp
-          </a>
+          {showWhatsApp ? (
+            <a
+              href={getSafariEnquiryUrl(safari.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-[#D95D24] hover:bg-[#C04D19] text-white text-xs font-medium transition-colors whitespace-nowrap"
+            >
+              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              Enquire on WhatsApp
+            </a>
+          ) : (
+            <span className="text-xs text-[#8E9B91] truncate max-w-[12rem]">
+              {safari.duration || '4x4 Guided Trail'}
+            </span>
+          )}
         </div>
       </div>
     </article>

@@ -37,5 +37,11 @@ export const COORG_MEDIA = {
   naturePhotography: '/assets/coorg/nature-photography.jpg',
   scenicDrives: '/assets/coorg/scenic-drives.jpg',
   sunriseCoorg: '/assets/coorg/sunrise-coorg.jpg',
+
+  // Generated Safari Destination & Vehicle Assets
+  koteAbbiFalls: '/src/assets/images/kote_abbi_falls_1796302910456.jpg',
+  chappandaKere: '/src/assets/images/chappanda_kere_1796302911764.jpg',
+  vanachaluFalls: '/src/assets/images/vanachalu_falls_1796302912390.jpg',
+  safari4x4Vehicle: '/src/assets/images/safari_4x4_vehicle_1796302912265.jpg',
 } as const;
 

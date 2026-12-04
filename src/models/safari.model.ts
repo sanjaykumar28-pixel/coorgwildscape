@@ -1,8 +1,8 @@
 export type SafariCategory =
   | 'Mountain Ridge'
+  | 'Waterfalls & Lakes'
   | 'Off-Road Trail'
-  | 'Sunrise Expedition'
-  | 'Private Estate Trail';
+  | 'Glass Bridge & Viewpoints';
 
 export type SafariDifficulty = 'Moderate' | 'Rugged 4x4' | 'Scenic Easy' | 'Challenging';
 
@@ -16,6 +16,8 @@ export interface Safari {
   description: string;
   location: string;
   heroImage: string;
+  vehicleImage: string;
+  vehicleName: string;
   imagePosition?: string;
   gallery: string[];
   highlights: string[];

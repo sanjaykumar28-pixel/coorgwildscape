@@ -1,21 +1,20 @@
-import { RotateCcw, ShieldAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, RotateCcw, ShieldAlert } from 'lucide-react';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useFilters } from '../../hooks/useFilters';
 import { filterSafaris, SAFARI_CATEGORIES } from '../../controllers/safari.controller';
 import { SafariCategory } from '../../models/safari.model';
 import { COORG_MEDIA } from '../../data/media';
-import { GALLERY_ITEMS } from '../../data/gallery';
 import { SearchBar } from '../components/SearchBar';
 import { CategoryFilter } from '../components/CategoryFilter';
 import { SafariCard } from '../components/SafariCard';
-import { ImageGallery } from '../components/ImageGallery';
-import { ContactCTA } from '../components/ContactCTA';
+import { OnTheTrailShowcase } from '../components/OnTheTrailShowcase';
 import { RevealAnimation } from '../components/RevealAnimation';
 
 export function JeepSafariPage() {
   useDocumentTitle(
     'Coorg Jeep Safari & Off-Road 4x4 Adventures',
-    'Experience Mandalpatti Jeep Safari, Kabbe Hills expeditions, and authorized private estate 4x4 trails in Coorg.'
+    'Experience Mandalpatti Jeep Safari, Kote Abbi Falls, Chappanda Kere, Vanachalu Falls, Nishani Hills, and Glass Bridge Viewpoint in Coorg.'
   );
 
   const {
@@ -28,9 +27,6 @@ export function JeepSafariPage() {
   } = useFilters<SafariCategory>('All');
 
   const filtered = filterSafaris(searchQuery, selectedCategory);
-  const jeepGallery = GALLERY_ITEMS.filter(
-    (item) => item.category === 'Jeeps' || item.category === 'Trails' || item.category === 'Mountains'
-  );
 
   return (
     <>
@@ -54,8 +50,9 @@ export function JeepSafariPage() {
             Built For Kodagu’s Steepest Ridges & Mist Trails.
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#D4DBD6] max-w-2xl leading-relaxed">
-            Climb boulder-strewn ghats to Mandalpatti, traverse quiet South Coorg hill tracks,
-            and experience guided 4x4 journeys led by veteran local drivers.
+            Climb boulder-strewn ghats to Mandalpatti, discover Kote Abbi and Vanachalu
+            waterfalls, pause at Chappanda Kere, and ascend toward Nishani Hills and the
+            Glass Bridge Viewpoint.
           </p>
         </div>
       </section>
@@ -74,7 +71,7 @@ export function JeepSafariPage() {
               theme="dark"
               value={searchQuery}
               onChange={setSearchQuery}
-              placeholder="Search trails or regions…"
+              placeholder="Search safari places, vehicles…"
               ariaLabel="Search jeep safaris"
             />
           </div>
@@ -82,7 +79,7 @@ export function JeepSafariPage() {
           <div className="mt-6 flex items-center justify-between text-xs text-[#A6B0A8]">
             <span>
               Showing <strong className="text-white">{filtered.length}</strong>{' '}
-              {filtered.length === 1 ? 'trail' : 'trails'}
+              {filtered.length === 1 ? 'safari destination' : 'safari destinations'}
             </span>
             {hasActiveFilters && (
               <button
@@ -100,7 +97,7 @@ export function JeepSafariPage() {
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
               {filtered.map((safari, idx) => (
                 <RevealAnimation key={safari.id} delay={(idx % 2) * 0.06} className="h-full">
-                  <SafariCard safari={safari} />
+                  <SafariCard safari={safari} showWhatsApp={false} />
                 </RevealAnimation>
               ))}
             </div>
@@ -127,7 +124,7 @@ export function JeepSafariPage() {
             <div className="lg:col-span-4 flex items-center gap-3">
               <ShieldAlert className="w-5 h-5 text-[#E88554] shrink-0" aria-hidden="true" />
               <h2 className="font-display text-2xl font-semibold text-[#F2F1EC]">
-                Trail Permissions & Safety
+                Trail Permissions &amp; Safety
               </h2>
             </div>
             <div className="lg:col-span-8 text-sm text-[#B8C2BA] space-y-2.5 leading-relaxed">
@@ -148,7 +145,7 @@ export function JeepSafariPage() {
         </div>
       </section>
 
-      {/* Trail Gallery */}
+      {/* On The Trail — Animated 1st & Highlighted 2nd Safari Trails */}
       <section className="py-16 sm:py-24 bg-[#F7F6F2]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-2xl mb-10">
@@ -156,14 +153,54 @@ export function JeepSafariPage() {
               On The Trail
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#161B17]">
-              4x4 Fleet & Mountain Ridges
+              Two Signature 4x4 Jeep Safari Trails
             </h2>
+            <p className="mt-3 text-sm sm:text-base text-[#4E5850] leading-relaxed">
+              Choose between our classic Mandalpatti &amp; Kote Abbi waterfall climb or
+              our highlighted 4-stop highland circuit across Chappanda Kere, Vanachalu
+              Falls, Nishani Viewpoint, and Glass Bridge Viewpoint.
+            </p>
           </div>
-          <ImageGallery items={jeepGallery} />
+
+          <OnTheTrailShowcase />
         </div>
       </section>
 
-      <ContactCTA />
+      {/* Closing CTA (No WhatsApp button on this page) */}
+      <section className="relative py-24 sm:py-28 bg-[#0C140F] overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={COORG_MEDIA.sunriseCoorg}
+            alt="Golden sunrise glowing above misty Kodagu mountain ridges"
+            loading="lazy"
+            className="h-full w-full object-cover object-center opacity-35"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0C140F] via-[#0C140F]/75 to-[#0C140F]/85" />
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+          <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#E88554] mb-4">
+            4x4 JEEP EXPEDITIONS
+          </p>
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#F2F1EC] leading-[1.08] display-balance">
+            Ready to Ride Kodagu’s Wild Trails?
+          </h2>
+          <p className="mt-5 text-base sm:text-lg text-[#B8C2BA] leading-relaxed max-w-2xl mx-auto">
+            Get in touch with us to plan your 1st or 2nd Trail 4x4 Jeep Safari and choose
+            departure timings that match the season and mountain mist.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-[#D95D24] hover:bg-[#C04D19] text-white text-sm font-semibold tracking-wide transition-colors whitespace-nowrap"
+            >
+              Plan Your Jeep Safari
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

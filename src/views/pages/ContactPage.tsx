@@ -23,6 +23,7 @@ const ENQUIRY_TOPICS = [
   'Mandalpatti Jeep Safari',
   'Off-Road 4x4 Expedition',
   'Resorts & Plantation Stays',
+  'Coorg Sightseeing Taxi',
   'Full Coorg Sightseeing Itinerary',
   'Hidden Places & Waterfalls',
   'Custom Group / Family Trip',
@@ -235,7 +236,7 @@ export function ContactPage() {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="e.g. +91 98450 00000"
+                      placeholder="e.g. +91 94806 34150"
                       className="w-full px-3.5 py-2.5 text-sm bg-[#F7F6F2] border border-[#161B17]/15 rounded-sm text-[#161B17] focus:outline-none focus:border-[#D95D24]"
                     />
                   </div>

@@ -9,10 +9,10 @@ export const BUSINESS_CONFIG = {
   shortMark: 'COORG WILDSCAPE',
   tagline: 'The Wild Side of Kodagu',
   // Format: country code + digits only (no +, spaces, or dashes) for wa.me links
-  whatsappNumber: '919845000000', // PLACEHOLDER: Replace with active WhatsApp number
-  phoneNumber: '+919845000000', // PLACEHOLDER: Replace with active phone number
-  phoneDisplay: '+91 98450 00000',
-  email: 'hello@coorgwildscape.example', // PLACEHOLDER: Replace with official business email
+  whatsappNumber: '919480634150',
+  phoneNumber: '+919480634150',
+  phoneDisplay: '+91 94806 34150',
+  email: 'pushparaj.ka24n4005@gmail.com',
   instagram: 'https://instagram.com/coorgwildscape', // PLACEHOLDER: Replace with official Instagram URL
   instagramHandle: '@coorgwildscape',
   locationLabel: 'Madikeri, Kodagu, Karnataka 571201',

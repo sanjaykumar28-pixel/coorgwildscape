@@ -13,7 +13,6 @@ const NAV_ITEMS = [
   { label: 'Jeep Safari', to: '/jeep-safari' },
   { label: 'Hidden Places', to: '/hidden-places' },
   { label: 'Experiences', to: '/experiences' },
-  { label: 'Video Reel', to: '/promo-reel' },
   { label: 'About', to: '/about' },
 ];
 
@@ -24,6 +23,7 @@ export function Navbar() {
 
   const isHeroRoute =
     location.pathname === '/' ||
+    location.pathname === '/resorts' ||
     location.pathname === '/jeep-safari' ||
     location.pathname === '/hidden-places';
 
